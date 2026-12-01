@@ -34,7 +34,7 @@ let parser =
     )
     |>> List.reduce reduce
 
-let isAdjacentToSymbol (n, (r, c, c2)) (c, (r', c')) =
+let isAdjacentToSymbol (n, (r, c, c2)) (c0, (r', c')) =
     abs (r - r') <= 1L && (c - 1L <= c' && c' <= c2 + 1L)
 
 let solve1 (input: Input) =
