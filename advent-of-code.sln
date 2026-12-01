@@ -21,6 +21,8 @@ Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "2024", "2024\2024.fsproj", 
 EndProject
 Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "2025", "2025\2025.fsproj", "{8DC1EA63-358C-4C7F-8E80-64F8450B49D7}"
 EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "2026", "2026\2026.fsproj", "{FCC5797E-6C8C-490E-8B26-DAF2033BD8B6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -139,6 +141,18 @@ Global
 		{8DC1EA63-358C-4C7F-8E80-64F8450B49D7}.Release|x64.Build.0 = Release|Any CPU
 		{8DC1EA63-358C-4C7F-8E80-64F8450B49D7}.Release|x86.ActiveCfg = Release|Any CPU
 		{8DC1EA63-358C-4C7F-8E80-64F8450B49D7}.Release|x86.Build.0 = Release|Any CPU
+		{FCC5797E-6C8C-490E-8B26-DAF2033BD8B6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FCC5797E-6C8C-490E-8B26-DAF2033BD8B6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FCC5797E-6C8C-490E-8B26-DAF2033BD8B6}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{FCC5797E-6C8C-490E-8B26-DAF2033BD8B6}.Debug|x64.Build.0 = Debug|Any CPU
+		{FCC5797E-6C8C-490E-8B26-DAF2033BD8B6}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{FCC5797E-6C8C-490E-8B26-DAF2033BD8B6}.Debug|x86.Build.0 = Debug|Any CPU
+		{FCC5797E-6C8C-490E-8B26-DAF2033BD8B6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FCC5797E-6C8C-490E-8B26-DAF2033BD8B6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FCC5797E-6C8C-490E-8B26-DAF2033BD8B6}.Release|x64.ActiveCfg = Release|Any CPU
+		{FCC5797E-6C8C-490E-8B26-DAF2033BD8B6}.Release|x64.Build.0 = Release|Any CPU
+		{FCC5797E-6C8C-490E-8B26-DAF2033BD8B6}.Release|x86.ActiveCfg = Release|Any CPU
+		{FCC5797E-6C8C-490E-8B26-DAF2033BD8B6}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
