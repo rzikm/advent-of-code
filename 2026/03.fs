@@ -4,16 +4,25 @@ open AdventOfCode
 open FSharpPlus
 open FParsec
 
-type Cell = Tree | Empty
+type Cell =
+    | Tree
+    | Empty
 
-let parser = ParseUtils.grid (choice [charReturn '#' Tree; charReturn '.' Empty])
+let parser =
+    ParseUtils.grid (
+        choice [ charReturn '#' Tree
+                 charReturn '.' Empty ]
+    )
 
 let solve fFilter input =
     let isTree (x, y) = Array.tryItem2d x y input = Some Tree
     let treeCoords = Array.allIndexes2d input |> Seq.filter isTree
     let byLine = treeCoords |> Seq.groupBy snd |> Map.ofSeq
+
     let allSquaresFromPoint (x, y) =
-        treeCoords |> Seq.map (fun (tx, ty) -> (x, y), (tx, ty)) |> Seq.filter (fun ((x, y), (tx, ty)) ->
+        treeCoords
+        |> Seq.map (fun (tx, ty) -> (x, y), (tx, ty))
+        |> Seq.filter (fun ((x, y), (tx, ty)) ->
             let pDir = Tuple2.sub (tx, ty) (x, y) |> Tuple2.rotRight
             fFilter (x, y) (tx, ty) && isTree (Tuple2.add (x, y) pDir) && isTree (Tuple2.add (tx, ty) pDir))
 
@@ -29,13 +38,7 @@ module Tests =
     open Xunit
     open FsUnit.Xunit
 
-    let input = [|
-        "#.#.#"
-        "....."
-        "#.#.#"
-        "....."
-        "#.#.#"
-    |]
+    let input = [| "#.#.#"; "....."; "#.#.#"; "....."; "#.#.#" |]
 
     [<Fact>]
     let ``Example part 1`` () =

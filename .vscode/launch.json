@@ -11,6 +11,18 @@
             "processId": "${command:pickProcess}"
         },
         {
+            "name": "2026 (console)",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${workspaceFolder}/2026/bin/Debug/net11.0/2026.dll",
+            "args": [
+                "4"
+            ],
+            "cwd": "${workspaceFolder}/2026",
+            "stopAtEntry": false,
+            "console": "internalConsole"
+        },
+        {
             "name": "2025 (console)",
             "type": "coreclr",
             "request": "launch",
