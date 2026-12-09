@@ -14,7 +14,7 @@ let lineOf (cellList: (char * 'Cell) list) =
     many1 <| choice (cellList |> List.map (fun (c, cell) -> charReturn c cell))
 
 let gridOf (cellList: (char * 'Cell) list) =
-    lineOf cellList |> grid
+    grid (choice (cellList |> List.map (fun (c, cell) -> charReturn c cell)))
 
 let notWhitespace<'a> : Parser<char, 'a> =
     satisfy (fun c -> not <| System.Char.IsWhiteSpace c)

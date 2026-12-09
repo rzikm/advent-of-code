@@ -109,6 +109,16 @@ let map2d f array =
 
     init2d lenx leny (fun x y -> f x y (item2d x y array))
 
+let fold2d f state array =
+    let leny = Array.length array
+    let lenx = Array.item 0 array |> Array.length
+
+    let mutable acc = state
+    for y in 0 .. leny - 1 do
+        for x in 0 .. lenx - 1 do
+            acc <- f x y acc (item2d x y array)
+    acc
+
 let rotate2dClockwise array =
     let leny = Array.length array
     let lenx = Array.item 0 array |> Array.length
