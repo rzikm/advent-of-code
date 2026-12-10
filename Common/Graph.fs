@@ -53,31 +53,36 @@ let inline aStar
 
     startVertices |> Seq.iter (fun v -> fNeighbors v |> Seq.iter (addNeighbor v))
 
-    let rec finalPath v tail =
-        if Set.contains v starts then
-            v :: tail
-        else
-            match preds.TryGetValue v with
-            | false, _ -> v :: tail
-            | true, (_, x) -> finalPath x (v :: tail)
+    let finalPath v =
+        Seq.unfold (fun (v, tail) ->
+            if Set.contains v starts then
+                None
+            else
+                match preds.TryGetValue v with
+                | false, _ -> None
+                | true, (_, x) -> Some (x::v::tail, (x,v::tail))
+        ) (v, [])
+        |> Seq.last
 
-    let rec doSearch () =
+    let mutable run = true
+    let mutable result = None
+    while run do
         match fringe.TryDequeue() with
         | true, (vCost, v, from), _ ->
             // found shortest path to 'v' via 'from'
             preds.Item(v) <- (vCost, from)
 
             if fFinish v then
-                Some(finalPath v [], vCost)
+                run <- false
+                result <- Some(finalPath v, vCost)
             else
                 for (n, nCost) in fNeighbors v do
                     if not <| Set.contains n starts then
                         addNeighbor v (n, vCost + nCost)
 
-                doSearch ()
-        | _ -> None
-
-    doSearch ()
+        | _ -> run <- false
+    
+    result
 
 let inline aStarAllPaths
     (fHeuristic: 'vertex -> int32)
